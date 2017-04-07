@@ -14,9 +14,9 @@ http://blog.chudinov.net/demonisation-of-a-net-mono-application-on-linux/
 The Daemon is working, but CPU goes to 100%. So there is a problem!
 See the different CPU usage in the images.
 
-![](http://imgur.com/a/X5Ovu)
+![](https://github.com/Vytek/VRTK-DarkRift-NetworkTest/blob/master/DarkRift1.png)
 
-![](http://imgur.com/a/yzsqK)
+![](https://github.com/Vytek/VRTK-DarkRift-NetworkTest/blob/master/DarkRift2.png)
 
 So I create an Upstart script to solve the problem (see: http://blog.bobbyallen.me/2014/06/02/how-to-create-a-php-linux-daemon-service/). 
 Put this script `darkriftserver.conf` in **_/etc/init_** directory:
