@@ -59,5 +59,5 @@ Linux server:
 Linux 3.13.0-57-generic #95-Ubuntu SMP Fri Jun 19 09:28:15 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
 ***
 
-For future release of Linux Ubuntu like 16.04 I think that I hat to convert all script for systemd:
+For future release of Linux Ubuntu like 16.04 I think that I had to convert all script for systemd:
 https://wiki.ubuntu.com/SystemdForUpstartUsers
