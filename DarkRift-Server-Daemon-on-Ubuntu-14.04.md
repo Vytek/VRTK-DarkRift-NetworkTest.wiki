@@ -12,10 +12,15 @@ Reading this page I modify the script to start DarkRiftServer.exe
 http://blog.chudinov.net/demonisation-of-a-net-mono-application-on-linux/
 
 The Daemon is working, but CPU goes to 100%. So there is a problem!
+See the different CPU usage in the images.
 
 ![](http://imgur.com/a/X5Ovu)
 
 ![](http://imgur.com/a/yzsqK)
+
+So I create an Upstart script to solve the problem:
+
+``
 
 ***
 
