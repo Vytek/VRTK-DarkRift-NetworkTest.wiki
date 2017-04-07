@@ -34,6 +34,12 @@ Put this script `darkriftserver.conf` in **_/etc/init_** directory:
        mono-service -l:/tmp/DarkRiftServer.lock --debug <absolute path>/DarkRiftServer.exe 
      end script 
 
+You should now be able to start, stop and view the status of your new DarkRiftServer Linux Daemon like so:
+
+    status darkriftserver
+    start darkriftserver
+    stop darkriftserver
+
 **WARNING**
 
 This script is a stub. I will create a post close event to delete DarkRiftServer.lock. If you stop service and restart, but your lock file exists, the service will not starts! The `--debug` directive is very important to NOT redirect sdtin/sdtout. Without this config you will create CPU 100% saturation, so pay attention!
