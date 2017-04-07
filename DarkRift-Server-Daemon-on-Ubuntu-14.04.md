@@ -1,11 +1,11 @@
 I have VPS on Digital Ocean and I would like to create a DarkRiftServer instance.
 
-DarkRiftServer.exe (Free and Pro version) has an interactive console GUI with input and stdout. This create some problem in linux server (without X Windows Server) where you can only start service or daemon. If you are in Windows you can start DarkRiftServer.exe and it is child of Explorer window process or CMD.exe windows process. 
+DarkRiftServer.exe (Free and Pro version) has an interactive console GUI with input and stdout. This creates some problem in linux server (without X Windows Server) where you can only start service or daemon. If you are in Windows you can start DarkRiftServer.exe and it is child of Explorer window process or CMD.exe windows process. 
 So DarkRift remains as Service/Daemon. In Linux server is different, if you start DarkRiftServer.exe using Mono (refer to Mono docs for installing: http://www.mono-project.com/docs/getting-started/install/linux/):
 
 `mono --server <absolute path>/DarkRiftServer.exe`
 
-the server start, but it is child of bash and ssh. When you logout ssh and bash will be killed and DarkRiftServer.exe too. So you had to create a Service/Daemon! But how?
+the server starts, but it is child of bash and ssh. When you logout ssh and bash will be killed and DarkRiftServer.exe too. So you have to create a Service/Daemon! But how?
 
 Reading this page I modify the script to start DarkRiftServer.exe
 
@@ -18,9 +18,29 @@ See the different CPU usage in the images.
 
 ![](http://imgur.com/a/yzsqK)
 
-So I create an Upstart script to solve the problem:
+So I create an Upstart script to solve the problem (see: http://blog.bobbyallen.me/2014/06/02/how-to-create-a-php-linux-daemon-service/)
 
-``
+`description "DarkRiftServer Daemon"`
+
+`author "Vytek"`
+
+`console output #Very important for DarkRiftServer GUI I/O`
+
+`start on startup`
+
+`stop on shutdown`
+
+`respawn`
+
+`script`
+
+  `mono-service -l:/tmp/DarkRiftServer.lock --debug <absolute path>/DarkRiftServer.exe`
+
+`end script`
+
+**WARNING**
+
+This script is a stub. I will create a post close event to delete DarkRiftServer.lock. If you stop service and restart, but your lock file exists, the service will not starts! The `--debug` directive is very important to NOT redirect sdtin/sdtout. Without this config you will create CPU 100% saturation, so pay attention!
 
 ***
 
