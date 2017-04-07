@@ -5,7 +5,7 @@ So DarkRift remains as Service/Daemon. In Linux server is different, if you star
 
 `mono --server <absolute path>/DarkRiftServer.exe`
 
-the server start, but it chield of bash and ssh. When you logout ssh and bash will be killed and DarkRiftServer.exe too. So you had to create a Service/Daemon! But how?
+the server start, but it is child of bash and ssh. When you logout ssh and bash will be killed and DarkRiftServer.exe too. So you had to create a Service/Daemon! But how?
 
 Reading this page I modify the script to start DarkRiftServer.exe
 
