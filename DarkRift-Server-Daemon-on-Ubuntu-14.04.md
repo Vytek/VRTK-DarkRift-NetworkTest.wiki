@@ -18,25 +18,21 @@ See the different CPU usage in the images.
 
 ![](http://imgur.com/a/yzsqK)
 
-So I create an Upstart script to solve the problem (see: http://blog.bobbyallen.me/2014/06/02/how-to-create-a-php-linux-daemon-service/)
+So I create an Upstart script to solve the problem (see: http://blog.bobbyallen.me/2014/06/02/how-to-create-a-php-linux-daemon-service/). 
+Put this script `darkriftserver.conf` in **_/etc/init_** directory:
 
-`description "DarkRiftServer Daemon"`
+    
+     description "DarkRiftServer Daemon"
+     author "Vytek"
 
-`author "Vytek"`
-
-`console output #Very important for DarkRiftServer GUI I/O`
-
-`start on startup`
-
-`stop on shutdown`
-
-`respawn`
-
-`script`
-
-  `mono-service -l:/tmp/DarkRiftServer.lock --debug <absolute path>/DarkRiftServer.exe`
-
-`end script`
+     console output #Very important for DarkRiftServer GUI I/O
+     start on startup
+     stop on shutdown
+     respawn
+ 
+     script 
+       mono-service -l:/tmp/DarkRiftServer.lock --debug <absolute path>/DarkRiftServer.exe 
+     end script 
 
 **WARNING**
 
