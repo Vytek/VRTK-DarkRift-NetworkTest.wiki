@@ -77,6 +77,6 @@ https://twitter.com/Triffinne/status/881607086701989888
 @vytek75
 I found your DarkRift server Daemon page on github
 Have you heard about Screen? Might be a simpler solution
+https://www.howtoforge.com/linux_screen
 
 The solution is good, but I prefer Upstart.
-https://www.howtoforge.com/linux_screen
