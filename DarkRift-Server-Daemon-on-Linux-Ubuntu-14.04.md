@@ -68,3 +68,14 @@ Linux 3.13.0-57-generic #95-Ubuntu SMP Fri Jun 19 09:28:15 UTC 2015 x86_64 x86_6
 
 For future release of Linux Ubuntu like 16.04 I think that I had to convert all script for systemd:
 https://wiki.ubuntu.com/SystemdForUpstartUsers
+
+UPDATE:
+From Twitter:
+https://twitter.com/Triffinne/status/881607086701989888
+
+@vytek75
+I found your DarkRift server Daemon page on github
+Have you heard about Screen? Might be a simpler solution
+
+The solution is good, but I prefer Upstart.
+https://www.howtoforge.com/linux_screen
