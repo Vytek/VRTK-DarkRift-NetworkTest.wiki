@@ -80,3 +80,5 @@ Have you heard about Screen? Might be a simpler solution
 https://www.howtoforge.com/linux_screen
 
 The solution is good, but I prefer Upstart.
+You can also use "tmux", see:
+http://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/
